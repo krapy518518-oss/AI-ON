@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "AI ON - 생활 속 AI 도우미",
+  "version": "1.1.0",
+  "description": "일상 속 콘텐츠를 감지하고 AI 활용을 도와주는 서비스",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://news.naver.com/*",
+    "https://n.news.naver.com/*",
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://news.naver.com/*",
+        "https://n.news.naver.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "AI ON"
+  }
+}
