@@ -1,16 +1,13 @@
 {
   "manifest_version": 3,
   "name": "AI ON - 생활 속 AI 도우미",
-  "version": "1.1.0",
-  "description": "일상 속 콘텐츠를 감지하고 AI 활용을 도와주는 서비스",
+  "version": "1.6.1",
+  "description": "뉴스, 영상, 카페 내용을 쉽게 풀어 주고, 자극적인 제목은 팩트체크가 필요하다고 알려 주는 고령층용 AI 도우미",
   "permissions": [
     "activeTab",
     "storage"
   ],
   "host_permissions": [
-    "https://www.youtube.com/*",
-    "https://news.naver.com/*",
-    "https://n.news.naver.com/*",
     "http://localhost:3000/*",
     "http://127.0.0.1:3000/*"
   ],
@@ -20,16 +17,16 @@
   "content_scripts": [
     {
       "matches": [
-        "https://www.youtube.com/*",
-        "https://news.naver.com/*",
-        "https://n.news.naver.com/*"
+        "http://*/*",
+        "https://*/*"
       ],
       "js": [
         "content.js"
-      ]
+      ],
+      "run_at": "document_idle"
     }
   ],
   "action": {
-    "default_title": "AI ON"
+    "default_title": "AI ON - 이 페이지 알아보기"
   }
 }

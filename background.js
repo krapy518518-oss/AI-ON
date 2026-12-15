@@ -8,7 +8,7 @@ async function checkServer() {
   const response = await fetch(BASE + "/health", { signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error("이전 서버가 실행 중이에요. 서버를 종료하고 새 server.js를 실행해 주세요.");
   const data = await response.json();
-  if (data.version !== 3) throw new Error("서버 버전이 달라요. 새 server.js를 실행해 주세요.");
+  if (data.version !== 5) throw new Error("서버 버전이 달라요. 새 server.js를 실행해 주세요.");
 }
 chrome.runtime.onMessage.addListener((message, _, sendResponse) => {
   if (message.action !== "analyze") return;
@@ -58,5 +58,13 @@ chrome.runtime.onConnect.addListener(port => {
       }
       if (!done) throw new Error("AI 응답 연결이 중단됐어요.");
     } catch (error) { send({ error: friendly(error) }); }
+  });
+});
+
+// 브라우저 위쪽 AI ON 아이콘을 누르면 지금 보고 있는 페이지를 분석함 (자동 지원 사이트가 아닐 때 사용)
+chrome.action.onClicked.addListener(tab => {
+  if (!tab?.id) return;
+  chrome.tabs.sendMessage(tab.id, { action: "open-ai-on" }).catch(() => {
+    // 브라우저 설정 화면처럼 확장 프로그램이 들어갈 수 없는 페이지에서는 아무 일도 하지 않음
   });
 });
