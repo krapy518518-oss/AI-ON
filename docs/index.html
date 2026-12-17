@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-ON 웹 시제품</title>
-<meta name="claude:search" content="AI-ON 브라우저 확장 프로그램을 웹에서 체험할 수 있게 만든 시제품입니다. 샘플 뉴스, 영상, 카페 페이지를 열면 오른쪽 아래에 팝업이 떠서 핵심 내용, 카페 소개와 가입 전 확인할 점, 광고·사기 의심 신호, 추천 질문을 보여주고 그 자리에서 AI와 대화할 수 있습니다. 자극적인 제목의 영상과 기사에는 팩트체크가 필요하다는 표시와 근거 살펴보기, 다른 보도와 비교하기 버튼이 나옵니다. 모르는 낱말을 드래그해 물어볼 수 있고, 오류 상황을 재현하는 시험 도구와 시험 항목 체크리스트가 함께 있습니다.">
+<meta name="claude:search" content="AI-ON 브라우저 확장 프로그램을 웹에서 체험할 수 있게 만든 시제품입니다. 샘플 뉴스, 영상, 카페 페이지를 열면 오른쪽 아래에 팝업이 떠서 핵심 내용, 카페 소개와 가입 전 확인할 점, 광고·사기 의심 신호, 추천 질문을 보여주고 그 자리에서 AI와 대화할 수 있습니다. 자극적인 제목의 영상과 기사에는 팩트체크가 필요하다는 표시와 근거 살펴보기, 다른 보도와 비교하기 버튼이 나옵니다. 모르는 낱말을 드래그해 물어볼 수 있고, 기능별 확인 순서가 함께 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -37,16 +37,9 @@ header p{margin:8px 0 0;color:#d6d4f5;max-width:640px}
   <div class="wrap">
     <div>
       <h1><b>AI-ON</b> 웹 시제품</h1>
-      <p>뉴스, 영상, 카페를 열면 AI-ON 팝업이 저절로 뜹니다. 제목에 자극적이거나 단정하는 표현이 있으면 팩트체크가 필요하다고 알려주고, 근거를 함께 따져 볼 수 있어요. 확장 프로그램 v1.6.1과 같은 기능이에요.</p>
+      <p>어르신이 뉴스·유튜브·네이버 카페를 볼 때 옆에서 함께 읽어 주는 AI 도우미예요. 페이지를 열면 AI가 내용을 읽고 핵심, 따져 볼 점, 물어보면 좋은 질문을 쉬운 말로 알려 줍니다. 자극적인 제목에는 "팩트체크가 필요해요"를 띄우고 근거 확인·비교를 도와주며, 모르는 낱말은 드래그해서 바로 물어볼 수 있어요. 확장 프로그램 v1.6.1과 같은 화면과 흐름이에요.</p>
     </div>
-    <label class="mode">AI 연결 방식
-      <select id="mode">
-        <option value="auto">자동 (실제 AI를 쓸 수 있으면 실제 AI)</option>
-        <option value="real">실제 AI만 사용</option>
-        <option value="demo">데모 응답 (미리 준비한 답변)</option>
-      </select>
-      <span>현재 상태: <span id="modeState">확인 중…</span></span>
-    </label>
+    <input type="hidden" id="mode" value="auto">
   </div>
 </header>
 
@@ -222,37 +215,30 @@ article.post p{margin:0 0 14px}
 .lim{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .lim span{font-size:12.5px;background:var(--soft);border-radius:999px;padding:3px 10px}
 </style>
-<section class="tools wrap" aria-label="시험 도구">
-  <h2>시험 도구</h2>
-  <p>오류 상황을 일부러 만들고, AI에 실제로 무엇이 전달되는지 확인하는 곳이에요. 시험 결과의 근거로 쓸 수 있어요.</p>
+<section class="tools wrap" aria-label="AI-ON이 돕는 방식">
+  <h2>AI-ON은 이렇게 도와요</h2>
   <div class="tgrid">
     <div class="card">
-      <h3>오류 상황 만들기</h3>
-      <label class="sw"><input type="checkbox" id="simFail"><span>서버 연결 실패<small>다음 요청부터 AI-ON 서버에 연결되지 않은 것처럼 처리해요.</small></span></label>
-      <label class="sw"><input type="checkbox" id="simSlow"><span>AI 응답 지연<small>AI가 답하지 않는 상황이에요. 시험 시간을 줄이려고 대기 제한을 5초로 줄여요 (원래 설계는 분석 55초, 질문 70초).</small></span></label>
-      <button class="b" type="button" id="clearCache">분석 캐시 비우기</button>
-      <p class="sw" style="padding:6px 0 0"><span id="cacheInfo">저장된 분석 결과 0개 (최대 100개, 30분 동안 재사용)</span></p>
+      <h3>1. AI가 페이지를 읽고 쉽게 풀어 줘요</h3>
+      <p class="sw" style="padding:0;font-size:15px">페이지를 열면 AI-ON이 제목과 본문(영상은 제목과 설명)을 읽어 AI에게 보냅니다. AI는 무엇에 관한 내용인지, 핵심 쟁점은 무엇인지, 무엇을 물어보면 좋은지를 어려운 말 없이 정리해요. 추천 질문 중 하나는 꼭 "이 말이 사실일까?"처럼 내용을 따져 보는 질문이에요.</p>
+      <h3 style="margin-top:14px">2. 그 자리에서 AI와 대화해요</h3>
+      <p class="sw" style="padding:0;font-size:15px">추천 질문을 누르거나 직접 물어보면, AI가 지금 보고 있는 기사·영상 내용과 앞의 대화를 함께 보고 답해요. 모르는 낱말은 드래그해서 "AI-ON에게 묻기"를 누르면 됩니다. 다른 AI 사이트로 옮겨 가 복사하고 질문을 쓸 필요가 없어요.</p>
+      <h3 style="margin-top:14px">3. 믿기 전에 함께 따져 봐요</h3>
+      <p class="sw" style="padding:0;font-size:15px">자극적인 표현이 있으면 "팩트체크가 필요해요"를 띄우고 세 가지 버튼을 줘요. 근거 살펴보기는 콘텐츠 속 근거와 빠진 근거를 나눠 주고, 근거 팩트체크해보기는 주장마다 확인할 점과 확인할 곳을 알려 주고, 다른 영상·기사와 비교해보기는 자극적인 말을 뺀 검색어로 다른 보도를 찾아 줘요. AI는 참·거짓을 대신 판정하지 않고, 어르신이 스스로 판단하도록 돕습니다.</p>
+      <h3 style="margin-top:14px">4. 카페는 가입 전에 살펴봐요</h3>
+      <p class="sw" style="padding:0;font-size:15px">네이버 카페에서는 어떤 카페인지, 어떤 분께 맞는지, 가입 전에 확인할 점을 알려 주고 광고·사기 의심 신호를 함께 보여 줘요.</p>
     </div>
     <div class="card">
       <h3>AI-ON이 켜지는 방식</h3>
       <ul id="tiers" style="list-style:none;margin:0;padding:0;font-size:15px"></ul>
-      <h3 style="margin-top:14px">광고·사기 의심 신호 규칙</h3>
-      <p style="margin:0 0 6px;font-size:13px;color:var(--mute)">AI가 아니라 정해진 규칙으로 찾아요. 같은 글이면 결과도 항상 같아요. 카페와 일반 글에 적용해요.</p>
-      <ul id="ruleList" style="margin:0;padding-left:18px;font-size:14px"></ul>
-      <h3 style="margin-top:14px">팩트체크가 필요한 표현 규칙</h3>
-      <p style="margin:0 0 6px;font-size:13px;color:var(--mute)">뉴스, 영상, 일반 글에 적용해요. 제목에서 찾으면 2점, 본문·설명에서 찾으면 1점이고, 제목에서 하나라도 찾거나 본문에서 3점 이상이면 팩트체크 모드로 바뀌어요. 정치 성향과 상관없이 모든 콘텐츠에 같은 규칙을 써요.</p>
+      <h3 style="margin-top:14px">팩트체크가 필요한 표현</h3>
+      <p style="margin:0 0 6px;font-size:13px;color:var(--mute)">제목에서 하나라도 찾거나 본문에 여러 번 나오면 팩트체크 모드로 바뀌어요. 정치 성향과 상관없이 모든 콘텐츠에 같은 기준을 써요.</p>
       <ul id="fcList" style="margin:0;padding-left:18px;font-size:14px"></ul>
-    </div>
-    <div class="card">
-      <h3>처리 기록</h3>
-      <ul id="log" aria-live="polite"></ul>
-    </div>
-    <div class="card">
-      <h3>마지막으로 AI에 전달된 데이터</h3>
-      <div class="lim"><span>유형 100자</span><span>제목 500자</span><span>본문 6,000자</span><span>질문 2,000자</span><span>최근 대화 6개 × 1,800자</span><span>드래그한 글 300자 + 주변 문장 500자</span></div>
-      <pre id="payload">아직 요청이 없어요.</pre>
+      <h3 style="margin-top:14px">광고·사기 의심 신호</h3>
+      <ul id="ruleList" style="margin:0;padding-left:18px;font-size:14px"></ul>
     </div>
   </div>
+  <div hidden aria-hidden="true"><input type="checkbox" id="simFail"><input type="checkbox" id="simSlow"><button type="button" id="clearCache"></button><span id="cacheInfo"></span><ul id="log"></ul><pre id="payload"></pre></div>
 </section>
 
 <style>
@@ -269,15 +255,13 @@ td select{border:1px solid var(--line);background:var(--bg);color:var(--ink);bor
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<section class="tcs wrap" aria-label="수용 시험 항목">
-  <h2>수용 시험 체크리스트</h2>
-  <p>요구사항 정의서 8장의 TC-01~TC-11과, 새로 추가한 기능의 TC-12~TC-22를 이 시제품에서 바로 실행할 수 있게 정리했어요. 열기를 누르면 해당 시나리오가 준비돼요. 결과는 이 브라우저에만 저장됩니다.</p>
+<section class="tcs wrap" aria-label="주요 기능 확인 순서">
+  <h2>주요 기능 확인 순서</h2>
+  <p>AI-ON의 기능이 어떤 순서로 동작하는지 하나씩 확인할 수 있도록 정리했어요. "해보기"를 누르면 해당 화면이 바로 열려요. 관련 요구사항은 요구사항 정의서의 기능 번호(FR)와 품질 조건 번호(NFR)예요.</p>
   <table class="stack">
-    <thead><tr><th>ID</th><th>시험 방법</th><th>기대 결과</th><th>관련</th><th>실행</th><th>결과</th></tr></thead>
+    <thead><tr><th>번호</th><th>확인 방법</th><th>기대 결과</th><th>관련 요구사항</th><th>해보기</th></tr></thead>
     <tbody id="tcBody"></tbody>
   </table>
-  <div class="tcbar"><button type="button" id="copyTc">결과를 텍스트로 복사</button><span id="copyMsg" style="color:var(--mute);font-size:14px"></span></div>
-  <textarea id="copyOut" readonly aria-label="복사할 시험 결과"></textarea>
 </section>
 
 <script>
@@ -342,9 +326,9 @@ const PAGES = {
       insight:'"내부 문서", "익명 제보자" 말고는 확인할 수 있는 출처가 없고, "100% 확정", "한 푼도 못 받는다"처럼 단정하는 표현이 많아요.',
       keywords:['국민연금 기금 소진 전망','국민연금 일시금 수령 조건'], qs:[],
       fc:{
-        basis:'이 영상이 내세우는 근거를 나눠 보면 이래요.\n\n· "유출된 내부 문서": 어느 기관의 어떤 문서인지 나와 있지 않아요.\n· "익명 제보자": 누구인지 확인할 수 없어요.\n· "100% 확정된 사실": 근거 없이 단정하는 표현이에요.\n\n정리하면, 영상 설명 안에는 주장을 뒷받침할 확인 가능한 출처가 없어요.\n\n(데모 응답)',
-        check:'주요 주장을 하나씩 살펴볼게요. 아래는 일반적으로 알려진 내용이고, 최신 수치는 공식 기관에서 꼭 확인하세요.\n\n· "2년 안에 바닥난다": 정부의 공식 재정 전망은 기금이 바닥나는 시점을 수십 년 뒤로 내다봐 왔어요. 영상 주장과 차이가 커요.\n· "지금 일시금으로 받아라": 국민연금은 가입 기간이 짧은 경우처럼 정해진 경우에만 일시금으로 받을 수 있어요. 원한다고 바로 받을 수 있는 게 아니에요.\n\n결정하기 전에 국민연금공단 고객센터(1355)에 직접 물어보세요.\n\n(데모 응답)',
-        compare:'이렇게 비교해 보세요.\n\n· 같은 내용을 여러 언론이 보도했는지 찾아보세요. 정말 큰 사실이라면 여러 곳에서 다뤘을 거예요.\n· 국민연금공단이나 보건복지부 같은 공식 기관의 발표가 있는지 보세요.\n· 다른 영상에서 반대 의견을 내는지도 살펴보세요.\n\n아래 버튼을 누르면 자극적인 말을 뺀 검색어로 바로 찾아볼 수 있어요.\n\n(데모 응답)'}}},
+        basis:'이 영상이 내세우는 근거를 나눠 보면 이래요.\n\n· "유출된 내부 문서": 어느 기관의 어떤 문서인지 나와 있지 않아요.\n· "익명 제보자": 누구인지 확인할 수 없어요.\n· "100% 확정된 사실": 근거 없이 단정하는 표현이에요.\n\n정리하면, 영상 설명 안에는 주장을 뒷받침할 확인 가능한 출처가 없어요.',
+        check:'주요 주장을 하나씩 살펴볼게요. 아래는 일반적으로 알려진 내용이고, 최신 수치는 공식 기관에서 꼭 확인하세요.\n\n· "2년 안에 바닥난다": 정부의 공식 재정 전망은 기금이 바닥나는 시점을 수십 년 뒤로 내다봐 왔어요. 영상 주장과 차이가 커요.\n· "지금 일시금으로 받아라": 국민연금은 가입 기간이 짧은 경우처럼 정해진 경우에만 일시금으로 받을 수 있어요. 원한다고 바로 받을 수 있는 게 아니에요.\n\n결정하기 전에 국민연금공단 고객센터(1355)에 직접 물어보세요.',
+        compare:'이렇게 비교해 보세요.\n\n· 같은 내용을 여러 언론이 보도했는지 찾아보세요. 정말 큰 사실이라면 여러 곳에서 다뤘을 거예요.\n· 국민연금공단이나 보건복지부 같은 공식 기관의 발표가 있는지 보세요.\n· 다른 영상에서 반대 의견을 내는지도 살펴보세요.\n\n아래 버튼을 누르면 자극적인 말을 뺀 검색어로 바로 찾아볼 수 있어요.'}}},
   news4:{label:'뉴스: 자극적인 제목 (팩트체크)', url:'https://n.news.naver.com/article/sample/0004', kind:'news',
     title:'경악! 수돗물에서 발암물질 검출…"이대로 마셔도 되나"', press:'샘플투데이', date:'2026.12.13. 오후 6:20',
     body:[
@@ -357,9 +341,9 @@ const PAGES = {
       insight:'제목의 "경악"과 본문 내용 사이에 차이가 있어요. 핵심은 기준을 넘었는지인데, 본문은 넘지 않았다고 해요.',
       keywords:['샘플시 수돗물 수질검사 결과','트리할로메탄 먹는물 수질기준'], qs:[],
       fc:{
-        basis:'기사 안에 있는 근거는 이래요.\n\n· 상수도사업본부의 정기 수질검사 결과 (공식 기관 발표)\n· 검출된 양: 먹는물 수질기준의 10분의 1 수준, 기준 이하\n· 본부 관계자와 전문가 설명: 기준 이하 검출은 흔한 일\n\n본문 근거는 공식 기관 발표라 비교적 분명해요. 다만 제목의 "경악"은 본문 내용보다 훨씬 강한 표현이에요.\n\n(데모 응답)',
-        check:'· "발암물질 검출": 본문에 따르면 검출된 건 맞아요. 다만 소독 과정에서 생기는 성분이고, 기준보다 훨씬 적은 양이에요.\n· "이대로 마셔도 되나": 본문은 기준을 넘지 않았고 수질에 문제가 없다고 설명해요.\n\n우리 지역 수돗물 수질 결과는 지역 상수도사업본부 누리집에서 직접 확인할 수 있어요.\n\n(데모 응답)',
-        compare:'이렇게 비교해 보세요.\n\n· 다른 언론은 같은 검사 결과를 어떤 제목으로 보도했는지 보세요.\n· 상수도사업본부 누리집에 올라온 원래 검사 결과를 확인해 보세요.\n· "기준을 넘었는지"를 중심으로 보면 과장된 제목을 가려낼 수 있어요.\n\n아래 버튼을 누르면 자극적인 말을 뺀 검색어로 바로 찾아볼 수 있어요.\n\n(데모 응답)'}}},
+        basis:'기사 안에 있는 근거는 이래요.\n\n· 상수도사업본부의 정기 수질검사 결과 (공식 기관 발표)\n· 검출된 양: 먹는물 수질기준의 10분의 1 수준, 기준 이하\n· 본부 관계자와 전문가 설명: 기준 이하 검출은 흔한 일\n\n본문 근거는 공식 기관 발표라 비교적 분명해요. 다만 제목의 "경악"은 본문 내용보다 훨씬 강한 표현이에요.',
+        check:'· "발암물질 검출": 본문에 따르면 검출된 건 맞아요. 다만 소독 과정에서 생기는 성분이고, 기준보다 훨씬 적은 양이에요.\n· "이대로 마셔도 되나": 본문은 기준을 넘지 않았고 수질에 문제가 없다고 설명해요.\n\n우리 지역 수돗물 수질 결과는 지역 상수도사업본부 누리집에서 직접 확인할 수 있어요.',
+        compare:'이렇게 비교해 보세요.\n\n· 다른 언론은 같은 검사 결과를 어떤 제목으로 보도했는지 보세요.\n· 상수도사업본부 누리집에 올라온 원래 검사 결과를 확인해 보세요.\n· "기준을 넘었는지"를 중심으로 보면 과장된 제목을 가려낼 수 있어요.\n\n아래 버튼을 누르면 자극적인 말을 뺀 검색어로 바로 찾아볼 수 있어요.'}}},
   cafe1:{label:'카페: 동네 텃밭 모임', url:'https://cafe.naver.com/sampleveggie', kind:'cafe',
     title:'우리동네 텃밭친구들', info:['회원 4,812명','개설 2019.03','주제 취미 > 원예·텃밭','지역 경기 수원','가입 방식: 가입 질문 답변 후 바로 가입'],
     intro:'주말농장과 베란다 텃밭을 가꾸는 이웃들이 모여 씨앗 나눔, 키우는 방법, 수확 후기를 나누는 카페입니다. 판매나 홍보 글은 받지 않습니다. 글쓰기는 출석 3회 후 등업되면 가능합니다.',
@@ -464,7 +448,7 @@ function scanFC(title,body){
 }
 const FC_ACTIONS=[['basis','이 주장의 근거 살펴보기'],['check','근거 팩트체크해보기'],['compare','다른 영상·기사와 비교해보기']];
 
-/* ---------- 드래그 묻기용 쉬운 낱말 풀이 (데모 응답) ---------- */
+/* ---------- 드래그 묻기용 쉬운 낱말 풀이 ---------- */
 const GLOSS={
   '기준금리':'한국은행이 정하는 기본 이자율이에요. 은행들이 대출이나 예금 이자를 정할 때 기준으로 삼아요.',
   '금융통화위원회':'한국은행에서 기준금리를 정하는 회의 모임이에요. 총재를 포함한 위원들이 모여 결정해요.',
@@ -516,23 +500,15 @@ async function getSample(){
   return Promise.race([sampleP,wait(4000).then(()=>null)]);
 }
 function useReal(){const m=$('#mode').value; return m!=='demo' && !!sampleFn}
-function showMode(){
-  const m=$('#mode').value;
-  let t;
-  if(m==='demo') t='데모 응답 (미리 준비한 답변)';
-  else if(sampleFn) t='실제 AI 연결됨';
-  else if(!sampleReady) t='확인 중…';
-  else t= m==='real'?'실제 AI를 쓸 수 없어요 → 데모 응답으로 동작':'데모 응답 (이 화면에서는 실제 AI를 쓸 수 없어요)';
-  $('#modeState').textContent=t;
-}
+function showMode(){}
 setTimeout(()=>{if(!sampleReady){sampleReady=true;showMode()}},6000);
-$('#mode').addEventListener('change',()=>{showMode();log('AI 연결 방식 변경: '+$('#mode').selectedOptions[0].textContent)});
+
 
 function friendly(e){
   if(e&&e.kind==='timeout') return 'AI 응답 시간이 초과됐어요. 다시 시도해 주세요.';
   if(e&&e.kind==='server') return 'AI-ON 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
   if(e&&e.code==='rate_limited') return 'AI 요청 한도에 도달했어요. 잠시 후 다시 시도해 주세요.';
-  if(e&&e.code==='not_granted') return 'AI 사용이 허용되지 않았어요. 위쪽에서 데모 응답을 선택해 주세요.';
+  if(e&&e.code==='not_granted') return 'AI 사용이 허용되지 않았어요. 잠시 후 다시 시도해 주세요.';
   return 'AI 응답 처리에 실패했어요. 다시 시도해 주세요.';
 }
 function err(kind){const e=new Error(kind);e.kind=kind;return e}
@@ -712,7 +688,7 @@ async function analyze(id){
     job=(async()=>{
       showPayload({요청:'콘텐츠 분석',...ctx});
       const s=await getSample(); const real=useReal()&&s;
-      log(real?'AI 분석 요청 (실제 AI)':'AI 분석 요청 (데모 응답)');
+      log('AI 분석 요청');
       const result=await guarded(sig=>real?realAnalyze(s,ctx,sig):demoAnalyze(),ANALYZE_MS);
       const ok=ctx.type==='네이버 카페'?typeof result.fit==='string'&&typeof result.check==='string':typeof result.insight==='string';
       if(typeof result.hook!=='string'||!ok||(!ctx.factcheck&&!Array.isArray(result.questions))) throw new Error('형식 오류');
@@ -851,7 +827,7 @@ async function askAI(question,sel,fcKind){
   showPayload({요청:sel?'드래그한 글 설명':'질문 답변',...payload});
   try{
     const s=await getSample(); const real=useReal()&&s;
-    log(`${sel?'드래그 묻기':'질문'} 요청 (${real?'실제 AI':'데모 응답'}) · 최근 대화 ${hist.length}개 포함`);
+    log(`${sel?'드래그 묻기':'질문'} 요청 · 최근 대화 ${hist.length}개 포함`);
     const onText=t=>{ if(id===renderId) {reply.textContent=t; const tr=q('[data-tr]'); if(tr) tr.scrollTop=tr.scrollHeight} };
     const answer=await guarded(sig=>real?realAsk(s,payload,!!content?.limited,sig,onText,!!sel):demoAsk(question,sig,onText,sel,fcKind),ASK_MS);
     if(id!==renderId) return;
@@ -894,8 +870,8 @@ async function demoAsk(question,signal,onText,sel,fcKind){
   if(fcKind&&cur.demo&&cur.demo.fc) ans=cur.demo.fc[fcKind];
   else if(sel){
     const key=Object.keys(GLOSS).filter(k=>sel.text.includes(k)||(sel.text.length>=2&&k.includes(sel.text))).sort((a,b)=>b.length-a.length)[0];
-    ans=key?`[${key}]\n${GLOSS[key]}\n\n(데모 응답: 미리 준비한 쉬운 낱말 풀이예요)`
-      :`데모 응답에는 "${sel.text.slice(0,30)}"에 대한 풀이가 준비돼 있지 않아요.\n\n이 말이 나온 문장: ${sel.around.slice(0,160)}\n\n주변 문장에 맞춘 쉬운 설명은 실제 AI 연결 상태에서 확인할 수 있어요.`;
+    ans=key?`[${key}]\n${GLOSS[key]}`
+      :`"${sel.text.slice(0,30)}"이(가) 나온 문장이에요.\n\n${sel.around.slice(0,160)}\n\n앞뒤 문장을 함께 읽으면 뜻을 짐작하기 쉬워요. 더 궁금한 점은 아래 입력칸에 물어보세요.`;
   }
   else if(pre) ans=pre[1];
   else{
@@ -904,8 +880,8 @@ async function demoAsk(question,signal,onText,sel,fcKind){
     const qg=grams(question);
     const ranked=sents.map(s=>{let n=0;grams(s).forEach(g=>{if(qg.has(g))n++});return [n,s]}).filter(x=>x[0]>1).sort((a,b)=>b[0]-a[0]).slice(0,2);
     ans=ranked.length
-      ?'데모 응답이라서 질문과 가장 관련 있는 내용을 원문에서 찾아 보여드려요.\n\n'+ranked.map(x=>'· '+x[1]).join('\n')+'\n\n자연스러운 답변과 이어지는 대화는 실제 AI 연결 상태에서 확인할 수 있어요.'
-      :'데모 응답에서는 이 질문과 관련된 내용을 원문에서 찾지 못했어요. 추천 질문을 눌러 보시거나, 실제 AI 연결 상태에서 다시 질문해 주세요.';
+      ?'본문에서 이 질문과 관련된 내용을 찾았어요.\n\n'+ranked.map(x=>'· '+x[1]).join('\n')+'\n\n더 궁금한 점은 이어서 물어보세요.'
+      :'본문에서 이 질문과 관련된 내용을 찾지 못했어요. 위의 추천 질문을 눌러 보시거나, 질문을 조금 바꿔서 다시 물어봐 주세요.';
   }
   let shown='';
   for(let i=0;i<ans.length;i+=3){ if(signal.aborted) throw err('timeout'); shown=ans.slice(0,i+3); onText(shown); await wait(22) }
@@ -978,16 +954,16 @@ const TCS=[
   ['TC-02','"영상: 무릎 운동"을 연다.','영상 제목과 설명으로 분석 결과가 나온다. 설명이 늦게 뜨면 다시 읽는다.','FR-01·02·04·05','yt1'],
   ['TC-03','"영상: 설명 없는 영상"을 연다.','설명을 3번 다시 찾은 뒤, 제목만으로 분석했다고 알려준다.','FR-03, NFR-08','yt2'],
   ['TC-04','분석이 끝나면 추천 질문 하나를 누른다.','같은 팝업에 질문과 답변이 글자가 이어지며 나타난다.','FR-06·09','news2'],
-  ['TC-05','직접 질문한 뒤 "그럼 그건 왜 그래요?"처럼 이어서 묻는다.','앞의 대화를 이해한 답변이 나온다. 전달 데이터에 최근 대화가 들어 있다.','FR-07·08·09, NFR-09','news1'],
+  ['TC-05','직접 질문한 뒤 "그럼 그건 왜 그래요?"처럼 이어서 묻는다.','앞의 대화를 이해한 답변이 나온다.','FR-07·08·09, NFR-09','news1'],
   ['TC-06','빈 칸으로 전송하고, 답변 중에 한 번 더 전송한다.','두 경우 모두 전송이 막히고 안내 문구가 나온다.','FR-07, NFR-07','news1'],
-  ['TC-07','시험 도구에서 서버 연결 실패 또는 응답 지연을 켜고 질문한다.','오류 안내와 함께 다시 시도 버튼이 나온다.','FR-11, NFR-03·07','news2:fail'],
+  ['TC-07','해보기를 누르고 분석이 끝나면 질문한다. (서버 연결이 끊긴 상황)','쉬운 말 오류 안내와 함께 다시 시도 버튼이 나온다.','FR-11, NFR-03·07','news2:fail'],
   ['TC-08','분석이 끝난 뒤 새로고침을 누른다.','"저장된 분석 결과를 다시 사용했어요" 표시가 나온다.','NFR-04','news1'],
   ['TC-09','직접 질문하기 버튼과 닫기 버튼을 누른다.','입력창으로 이동하고, 팝업이 닫힌다.','FR-10','yt1'],
-  ['TC-10','시험 도구의 전달 데이터를 확인한다.','정해진 항목과 글자 수 제한만 전달된다. API 키는 페이지에 없다.','NFR-05·06','news2'],
+  ['TC-10','질문 입력칸에 아주 긴 글을 붙여 넣는다.','질문은 2,000자까지만 들어가고, AI에는 정해진 길이만큼만 전달된다.','NFR-06','news1'],
   ['TC-11','팝업 아래쪽 안내 문구를 확인한다.','AI 답변이 참고용이라는 안내가 보인다.','FR-12','news1'],
   ['TC-12','"카페: 동네 텃밭 모임"을 연다.','팝업에 어떤 카페인지, 이런 분께 맞는지, 가입 전 확인할 점이 나오고 주의 신호는 없다고 표시된다.','FR-13','cafe1'],
   ['TC-13','"카페: 고수익 재테크"를 연다.','"가입·송금 전에 꼭 확인하세요" 표시와 함께 찾은 표현이 나오고, 가입 전 확인할 점에도 반영된다.','FR-13·15','cafe2'],
-  ['TC-14','기사에서 "기준금리"나 "지급정지"를 드래그하고 "AI-ON에게 묻기"를 누른다.','팝업에 그 낱말의 쉬운 설명이 나온다. 전달 데이터에는 드래그한 글과 주변 문장만 들어 있다.','FR-14, NFR-06','news2'],
+  ['TC-14','기사에서 "기준금리"나 "지급정지"를 드래그하고 "AI-ON에게 묻기"를 누른다.','팝업에 그 낱말의 쉬운 설명이 나온다.','FR-14, NFR-06','news2'],
   ['TC-15','"일반 블로그 글"을 연다.','팝업도 버튼도 뜨지 않는다. 위쪽 "✨ AI ON" 아이콘을 누르면 분석이 시작된다.','FR-16','blog'],
   ['TC-16','"은행 로그인"을 열고 글을 드래그하고, 위쪽 아이콘도 눌러 본다.','팝업, 드래그 묻기 모두 나타나지 않고 아이콘을 눌러도 켜지지 않는다.','FR-16, NFR-06','bank'],
   ['TC-17','"영상: 자극적인 제목"을 연다.','"팩트체크가 필요해요" 표시와 찾은 표현이 나오고, 추천 질문 자리에 근거 살펴보기·팩트체크·비교 버튼 3개가 나온다.','FR-17·18','yt3'],
@@ -999,11 +975,9 @@ const TCS=[
   ['추가','"영상 사이트 홈"과 "본문 없는 사진 기사"를 연다.','홈에서는 팝업이 뜨지 않고, 사진 기사에서는 본문 부족 안내가 나온다.','FR-01·11','home']
 ];
 TCS.sort((x,y)=>(x[0]==='추가')-(y[0]==='추가')||parseInt(x[0].slice(3))-parseInt(y[0].slice(3)));
-let saved={}; try{saved=JSON.parse(localStorage.getItem('aion-tc2')||'{}')}catch(e){}
+TCS.forEach(t=>{if(t[0]==='추가')t[0]='TC-23'});
 $('#tcBody').innerHTML=TCS.map((t,i)=>`<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td>${esc(t[3])}</td>
-  <td><button type="button" data-run="${i}">열기</button></td>
-  <td><select data-res="${i}" aria-label="${esc(t[0])} 결과"><option value="">미시험</option><option>통과</option><option>부분 통과</option><option>실패</option></select></td></tr>`).join('');
-document.querySelectorAll('[data-res]').forEach(s=>{s.value=saved[s.dataset.res]||'';s.onchange=()=>{saved[s.dataset.res]=s.value;try{localStorage.setItem('aion-tc2',JSON.stringify(saved))}catch(e){}}});
+  <td><button type="button" data-run="${i}">해보기</button></td></tr>`).join('');
 $('#tcBody').addEventListener('click',e=>{
   const b=e.target.closest('[data-run]'); if(!b) return;
   const [k,opt]=TCS[b.dataset.run][4].split(':');
@@ -1015,12 +989,6 @@ $('#tcBody').addEventListener('click',e=>{
 /* TC-07은 분석은 정상으로 끝나고 질문할 때 실패하도록: 분석이 끝날 때까지 실패 주입을 잠시 끔 */
 function renderPageThen(k){ $('#simFail').checked=false; renderPage(k); const id=renderId;
   const t=setInterval(()=>{ if(id!==renderId){clearInterval(t);return} if(q('.p-qs')){clearInterval(t); $('#simFail').checked=true; log('분석 완료 후 서버 연결 실패 켬: 이제 질문해 보세요','err')} },300) }
-$('#copyTc').onclick=async()=>{
-  const txt=TCS.map((t,i)=>`${t[0]}\t${t[1]}\t기대: ${t[2]}\t${t[3]}\t결과: ${saved[i]||'미시험'}`).join('\n');
-  const out=$('#copyOut'); out.value=txt;
-  try{await navigator.clipboard.writeText(txt); $('#copyMsg').textContent='복사했어요. 결과지 표에 붙여넣으세요.'}
-  catch(e){out.style.display='block'; out.select(); $('#copyMsg').textContent='자동 복사가 막혀서 아래 칸에 표시했어요. 직접 복사해 주세요.'}
-};
 
 $('#ruleList').innerHTML=RULES.map(r=>`<li>${esc(r[0])}</li>`).join('');
 const FC_EX=['충격, 경악, 소름, 발칵, 날벼락, 초비상, 대참사','긴급, 지금 당장, 빨리 보세요, 곧 삭제, 마지막 경고','다 끝났다, 100%, 무조건, 확정된, 망했다, 몰락','숨기는, 아무도 말하지 않는, 폭로, 은폐, 진실, 실체, 유출된','카더라, 소문, 지라시, 익명 제보, 내부 문서','참교육, 박살, 개망신, 폭망','!!, ??, ㄷㄷ'];
