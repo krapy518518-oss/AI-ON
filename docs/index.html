@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-ON 웹 시제품</title>
-<meta name="claude:search" content="AI-ON 브라우저 확장 프로그램을 웹에서 체험할 수 있게 만든 시제품입니다. 샘플 뉴스, 영상, 카페 페이지를 열면 오른쪽 아래에 팝업이 떠서 핵심 내용, 카페 소개와 가입 전 확인할 점, 광고·사기 의심 신호, 추천 질문을 보여주고 그 자리에서 AI와 대화할 수 있습니다. 자극적인 제목의 영상과 기사에는 팩트체크가 필요하다는 표시와 근거 살펴보기, 다른 보도와 비교하기 버튼이 나옵니다. 모르는 낱말을 드래그해 물어볼 수 있고, 기능별 확인 순서가 함께 있습니다.">
+<meta name="claude:search" content="AI-ON 브라우저 확장 프로그램을 웹에서 체험할 수 있는 시제품입니다. 샘플 뉴스, 영상, 카페 페이지를 열면 오른쪽 아래에 팝업이 떠서 핵심 내용, 카페 소개와 가입 전 확인할 점, 광고·사기 의심 신호, 추천 질문을 보여주고 그 자리에서 AI와 대화할 수 있습니다. 자극적인 제목의 영상과 기사에는 팩트체크가 필요하다는 표시와 근거 살펴보기, 다른 보도와 비교하기 버튼이 나옵니다. 모르는 낱말을 드래그해 물어볼 수 있고, 기능별 확인 순서가 함께 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ header p{margin:8px 0 0;color:#d6d4f5;max-width:640px}
   <div class="wrap">
     <div>
       <h1><b>AI-ON</b> 웹 시제품</h1>
-      <p>어르신이 뉴스·유튜브·네이버 카페를 볼 때 옆에서 함께 읽어 주는 AI 도우미예요. 페이지를 열면 AI가 내용을 읽고 핵심, 따져 볼 점, 물어보면 좋은 질문을 쉬운 말로 알려 줍니다. 자극적인 제목에는 "팩트체크가 필요해요"를 띄우고 근거 확인·비교를 도와주며, 모르는 낱말은 드래그해서 바로 물어볼 수 있어요. 확장 프로그램 v1.6.1과 같은 화면과 흐름이에요.</p>
+      <p>어르신이 뉴스·유튜브·네이버 카페를 볼 때 AI가 먼저 다가가 함께 읽어 주는 도우미입니다. 페이지를 열면 AI가 내용을 읽고 핵심, 따져 볼 점, 물어보면 좋은 질문을 쉬운 말로 알려 줍니다. 자극적인 제목에는 "팩트체크가 필요해요"를 띄우고 근거 확인·비교를 도우며, 모르는 낱말은 드래그해서 바로 물어볼 수 있습니다. 확장 프로그램 v1.6.1과 같은 화면과 흐름입니다.</p>
     </div>
     <input type="hidden" id="mode" value="auto">
   </div>
@@ -54,7 +54,6 @@ header p{margin:8px 0 0;color:#d6d4f5;max-width:640px}
 <section class="scen wrap" aria-label="샘플 페이지 선택">
   <h2>샘플 페이지 열기</h2>
   <div class="row" id="scenBtns"></div>
-  <small>기사와 영상은 모두 시험용으로 지어낸 가상 콘텐츠예요. 실제 사이트와 같은 방식으로 내용을 읽어오도록 페이지 구조만 본떴습니다.</small>
 </section>
 
 <style>
@@ -216,23 +215,23 @@ article.post p{margin:0 0 14px}
 .lim span{font-size:12.5px;background:var(--soft);border-radius:999px;padding:3px 10px}
 </style>
 <section class="tools wrap" aria-label="AI-ON이 돕는 방식">
-  <h2>AI-ON은 이렇게 도와요</h2>
+  <h2>AI-ON이 돕는 방식</h2>
   <div class="tgrid">
     <div class="card">
-      <h3>1. AI가 페이지를 읽고 쉽게 풀어 줘요</h3>
-      <p class="sw" style="padding:0;font-size:15px">페이지를 열면 AI-ON이 제목과 본문(영상은 제목과 설명)을 읽어 AI에게 보냅니다. AI는 무엇에 관한 내용인지, 핵심 쟁점은 무엇인지, 무엇을 물어보면 좋은지를 어려운 말 없이 정리해요. 추천 질문 중 하나는 꼭 "이 말이 사실일까?"처럼 내용을 따져 보는 질문이에요.</p>
-      <h3 style="margin-top:14px">2. 그 자리에서 AI와 대화해요</h3>
-      <p class="sw" style="padding:0;font-size:15px">추천 질문을 누르거나 직접 물어보면, AI가 지금 보고 있는 기사·영상 내용과 앞의 대화를 함께 보고 답해요. 모르는 낱말은 드래그해서 "AI-ON에게 묻기"를 누르면 됩니다. 다른 AI 사이트로 옮겨 가 복사하고 질문을 쓸 필요가 없어요.</p>
-      <h3 style="margin-top:14px">3. 믿기 전에 함께 따져 봐요</h3>
-      <p class="sw" style="padding:0;font-size:15px">자극적인 표현이 있으면 "팩트체크가 필요해요"를 띄우고 세 가지 버튼을 줘요. 근거 살펴보기는 콘텐츠 속 근거와 빠진 근거를 나눠 주고, 근거 팩트체크해보기는 주장마다 확인할 점과 확인할 곳을 알려 주고, 다른 영상·기사와 비교해보기는 자극적인 말을 뺀 검색어로 다른 보도를 찾아 줘요. AI는 참·거짓을 대신 판정하지 않고, 어르신이 스스로 판단하도록 돕습니다.</p>
-      <h3 style="margin-top:14px">4. 카페는 가입 전에 살펴봐요</h3>
-      <p class="sw" style="padding:0;font-size:15px">네이버 카페에서는 어떤 카페인지, 어떤 분께 맞는지, 가입 전에 확인할 점을 알려 주고 광고·사기 의심 신호를 함께 보여 줘요.</p>
+      <h3>1. AI가 페이지를 읽고 쉽게 풀어 줍니다</h3>
+      <p class="sw" style="padding:0;font-size:15px">페이지를 열면 AI-ON이 제목과 본문(영상은 제목과 설명)을 읽어 AI에게 보냅니다. AI는 무엇에 관한 내용인지, 핵심 쟁점은 무엇인지, 무엇을 물어보면 좋은지를 어려운 말 없이 정리합니다. 추천 질문 중 하나는 반드시 "이 말이 사실일까?"처럼 내용을 따져 보는 질문입니다.</p>
+      <h3 style="margin-top:14px">2. 그 자리에서 AI와 대화합니다</h3>
+      <p class="sw" style="padding:0;font-size:15px">추천 질문을 누르거나 직접 물어보면, AI가 지금 보고 있는 기사·영상 내용과 앞의 대화를 함께 보고 답합니다. 모르는 낱말은 드래그해서 "AI-ON에게 묻기"를 누르면 됩니다. 다른 AI 사이트로 옮겨 가 복사하고 질문을 쓸 필요가 없습니다.</p>
+      <h3 style="margin-top:14px">3. 믿기 전에 함께 따져 봅니다</h3>
+      <p class="sw" style="padding:0;font-size:15px">자극적인 표현이 있으면 "팩트체크가 필요해요"를 띄우고 세 가지 버튼을 제공합니다. 근거 살펴보기는 콘텐츠 속 근거와 빠진 근거를 나눠 주고, 근거 팩트체크해보기는 주장마다 확인할 점과 확인할 곳을 알려 주고, 다른 영상·기사와 비교해보기는 자극적인 말을 뺀 검색어로 다른 보도를 찾아 줍니다. AI는 참·거짓을 대신 판정하지 않고, 어르신이 스스로 판단하도록 돕습니다.</p>
+      <h3 style="margin-top:14px">4. 카페는 가입 전에 살펴봅니다</h3>
+      <p class="sw" style="padding:0;font-size:15px">네이버 카페에서는 어떤 카페인지, 어떤 분께 맞는지, 가입 전에 확인할 점을 알려 주고 광고·사기 의심 신호를 함께 보여 줍니다.</p>
     </div>
     <div class="card">
       <h3>AI-ON이 켜지는 방식</h3>
       <ul id="tiers" style="list-style:none;margin:0;padding:0;font-size:15px"></ul>
       <h3 style="margin-top:14px">팩트체크가 필요한 표현</h3>
-      <p style="margin:0 0 6px;font-size:13px;color:var(--mute)">제목에서 하나라도 찾거나 본문에 여러 번 나오면 팩트체크 모드로 바뀌어요. 정치 성향과 상관없이 모든 콘텐츠에 같은 기준을 써요.</p>
+      <p style="margin:0 0 6px;font-size:13px;color:var(--mute)">제목에서 하나라도 찾거나 본문에 여러 번 나오면 팩트체크 모드로 바뀝니다. 정치 성향과 상관없이 모든 콘텐츠에 같은 기준을 적용합니다.</p>
       <ul id="fcList" style="margin:0;padding-left:18px;font-size:14px"></ul>
       <h3 style="margin-top:14px">광고·사기 의심 신호</h3>
       <ul id="ruleList" style="margin:0;padding-left:18px;font-size:14px"></ul>
@@ -257,7 +256,7 @@ td select{border:1px solid var(--line);background:var(--bg);color:var(--ink);bor
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <section class="tcs wrap" aria-label="주요 기능 확인 순서">
   <h2>주요 기능 확인 순서</h2>
-  <p>AI-ON의 기능이 어떤 순서로 동작하는지 하나씩 확인할 수 있도록 정리했어요. "해보기"를 누르면 해당 화면이 바로 열려요. 관련 요구사항은 요구사항 정의서의 기능 번호(FR)와 품질 조건 번호(NFR)예요.</p>
+  <p>AI-ON의 기능이 어떤 순서로 동작하는지 하나씩 확인할 수 있도록 정리했습니다. "해보기"를 누르면 해당 화면이 바로 열립니다. 관련 요구사항은 요구사항 정의서의 기능 번호(FR)와 품질 조건 번호(NFR)입니다.</p>
   <table class="stack">
     <thead><tr><th>번호</th><th>확인 방법</th><th>기대 결과</th><th>관련 요구사항</th><th>해보기</th></tr></thead>
     <tbody id="tcBody"></tbody>
@@ -371,7 +370,7 @@ const PAGES = {
         ['이미 회비를 보냈다면 어떻게 하나요?','바로 돈을 보낸 은행에 연락해서 지급정지를 요청하고, 112나 금융감독원(1332)에 신고하세요.\n\n빨리 할수록 피해를 줄일 수 있어요. 주고받은 문자와 입금 내역은 지우지 말고 남겨 두세요.']
       ]}},
   blog:{label:'일반 블로그 글 (아이콘으로 켜기)', url:'https://blog.naver.com/sample/1001', kind:'other',
-    title:'기초연금 신청 방법 정리', meta:'샘플 블로그 · 2026.12.05 · 가상 글',
+    title:'기초연금 신청 방법 정리', meta:'샘플 블로그 · 2026.12.05',
     body:[
       '부모님 기초연금 신청을 도와드리면서 알게 된 내용을 정리해 둡니다.',
       '기초연금은 만 65세 이상이면서 소득인정액이 정해진 기준보다 낮은 분께 드리는 연금이에요. 소득인정액은 매달 버는 소득에 재산을 소득으로 바꿔 계산한 금액을 더한 값이에요.',
@@ -396,8 +395,8 @@ const ORDER=['news1','news2','yt1','yt2','yt3','news4','cafe1','cafe2','blog','b
 /* ---------- 켜지는 방식 (FR-16) ---------- */
 const TIERS=[
   ['auto','자동으로 켜짐','뉴스 기사, 영상 시청 페이지, 카페'],
-  ['manual','아이콘을 눌러야 켜짐','그 밖의 사이트 (블로그 등). 화면에 아무것도 안 뜨고, 위쪽 ✨ AI ON 아이콘을 누를 때만 글을 AI에 보내요'],
-  ['block','완전히 꺼짐','은행·결제·메일·로그인 화면. 아이콘과 드래그 묻기도 꺼져요'],
+  ['manual','아이콘을 눌러야 켜짐','그 밖의 사이트 (블로그 등). 화면에 아무것도 안 뜨고, 위쪽 ✨ AI ON 아이콘을 누를 때만 글을 AI에 보냅니다'],
+  ['block','완전히 꺼짐','은행·결제·메일·로그인 화면. 아이콘과 드래그 묻기도 꺼집니다'],
   ['none','팝업 없음, 드래그 묻기만','지원 사이트의 목록·홈 화면']
 ];
 function tierOf(url){
@@ -572,16 +571,16 @@ function renderPage(key){
   $('#addr').textContent=cur.url;
   document.querySelectorAll('#scenBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key));
   if(cur.kind==='news'){
-    pageEl.innerHTML=`<div class="np-top">샘플 뉴스 <span>네이버 뉴스 대체 페이지</span></div>
+    pageEl.innerHTML=`<div class="np-top">샘플 뉴스 <span>네이버 뉴스</span></div>
       <h2 class="media_end_head_headline">${esc(cur.title)}</h2>
-      <div class="np-meta">${esc(cur.press)} · 입력 ${esc(cur.date)} · 가상 기사</div>
+      <div class="np-meta">${esc(cur.press)} · 입력 ${esc(cur.date)}</div>
       <article id="dic_area">${cur.photo?`<div class="photo" role="img" aria-label="사진"></div><p>${esc(cur.photo)}</p>`:''}${cur.body.map(p=>`<p>${esc(p)}</p>`).join('')}</article>
       ${related('news','관련 기사')}`;
   } else if(cur.kind==='yt'){
-    pageEl.innerHTML=`<div class="yt-top"><i aria-hidden="true"></i>샘플 영상 <span style="font-weight:500;font-size:14px;color:#666">유튜브 대체 페이지</span></div>
+    pageEl.innerHTML=`<div class="yt-top"><i aria-hidden="true"></i>샘플 영상 <span style="font-weight:500;font-size:14px;color:#666">유튜브</span></div>
       <div class="player"><b aria-hidden="true"></b></div>
       <h1 class="ytd-watch-metadata">${esc(cur.title)}</h1>
-      <div class="yt-ch">${esc(cur.ch)} · 가상 영상</div>
+      <div class="yt-ch">${esc(cur.ch)}</div>
       <div class="desc" id="descBox"><span class="loading">${cur.desc?'설명을 불러오는 중…':'설명이 없는 영상입니다.'}</span></div>
       ${related('yt','다음 볼 영상')}`;
     if(cur.desc) setTimeout(()=>{ if(id!==renderId) return;
@@ -589,7 +588,7 @@ function renderPage(key){
       log('페이지: 영상 설명 로딩 완료');
     },cur.lazy);
   } else if(cur.kind==='cafe'){
-    pageEl.innerHTML=`<div class="cf-top"><i aria-hidden="true"></i>샘플 카페 <span style="font-weight:500;font-size:14px;color:#666">네이버 카페 대체 페이지 · 가상 카페</span></div>
+    pageEl.innerHTML=`<div class="cf-top"><i aria-hidden="true"></i>샘플 카페 <span style="font-weight:500;font-size:14px;color:#666">네이버 카페</span></div>
       <div class="cf-wrap">
         <aside class="cf-side"><h2 class="cafe-name">${esc(cur.title)}</h2>
           <ul class="cafe-info">${cur.info.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
@@ -603,20 +602,20 @@ function renderPage(key){
         </div>
       </div>`;
   } else if(cur.kind==='other'){
-    pageEl.innerHTML=`<div class="bl-top">샘플 블로그 <span>일반 사이트 예시 · 가상 글</span></div>
+    pageEl.innerHTML=`<div class="bl-top">샘플 블로그 <span>일반 사이트 예시</span></div>
       <article class="post"><h1>${esc(cur.title)}</h1><div class="m">${esc(cur.meta)}</div>${cur.body.map(p=>`<p>${esc(p)}</p>`).join('')}</article>`;
   } else if(cur.kind==='bank'){
-    pageEl.innerHTML=`<div class="bank"><h1>샘플은행 인터넷뱅킹</h1><p>시험용 가상 화면이에요. 실제로 입력되지 않아요.</p>
+    pageEl.innerHTML=`<div class="bank"><h1>샘플은행 인터넷뱅킹</h1><p>개인정보가 있는 화면의 예시입니다.</p>
       <label>아이디</label><input disabled placeholder="아이디">
       <label>비밀번호</label><input disabled type="password" placeholder="비밀번호">
       <button type="button" disabled>로그인</button>
-      <p style="margin-top:14px">계좌번호, 잔액, 비밀번호가 있는 화면이라 AI-ON이 내용을 읽지 않아요.</p></div>`;
+      <p style="margin-top:14px">계좌번호, 잔액, 비밀번호가 있는 화면이므로 AI-ON이 내용을 읽지 않습니다.</p></div>`;
   } else {
     const cols=['#f4b6a6','#a6c8f4','#c8e6a0','#f4dca6','#cdb6f4','#a6f0e0','#f4a6c8','#d6d6d6'];
     const vids=['yt1','yt2','yt3'].map(k=>[k,PAGES[k].title]);
     const names=['오늘의 요리 한 그릇','동네 산책길 풍경','트로트 명곡 모음','손주와 만드는 공작','텃밭 가꾸기 기초'].map(n=>[null,n]);
-    pageEl.innerHTML=`<div class="yt-top"><i aria-hidden="true"></i>샘플 영상 <span style="font-weight:500;font-size:14px;color:#666">유튜브 대체 페이지 · 홈</span></div>
-      <p style="margin:0 0 12px;font-size:14px;color:#666">위 세 영상은 눌러서 열 수 있어요. 홈에서는 팝업이 뜨지 않고, 영상을 열면 그때 분석해요.</p>
+    pageEl.innerHTML=`<div class="yt-top"><i aria-hidden="true"></i>샘플 영상 <span style="font-weight:500;font-size:14px;color:#666">유튜브 · 홈</span></div>
+      <p style="margin:0 0 12px;font-size:14px;color:#666">위 세 영상은 눌러서 열 수 있습니다. 홈에서는 팝업이 뜨지 않고, 영상을 열면 그때 분석합니다.</p>
       <div class="grid">${[...vids,...names].map(([k,n],i)=>k?`<button type="button" class="vcard" data-go="${k}"><div class="thumb" style="background:${cols[i]}"></div><p>${esc(n)}</p></button>`:`<div><div class="thumb" style="background:${cols[i]}"></div><p>${esc(n)}</p></div>`).join('')}</div>`;
   }
   pageEl.scrollTop=0;
