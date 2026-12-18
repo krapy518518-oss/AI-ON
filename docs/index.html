@@ -143,7 +143,10 @@ article.post p{margin:0 0 14px}
 <style>
 #pop{position:absolute;right:20px;bottom:20px;width:380px;max-width:calc(100% - 24px);max-height:calc(100% - 40px);overflow-y:auto;background:#fff;color:#222;border-radius:18px;box-shadow:0 8px 36px rgba(0,0,0,.24);padding:20px;font-size:16px;line-height:1.65;z-index:5;animation:up .3s ease-out}
 @keyframes up{from{transform:translateY(16px);opacity:0}}
-@media(max-width:600px){#pop{right:12px;left:12px;width:auto;bottom:12px}}
+@media(max-width:600px){#pop{right:12px;left:12px;width:auto!important;bottom:12px}}
+#pop.mini{display:none}
+.mtab{position:absolute;right:0;top:45%;transform:translateY(-50%);z-index:5;border:0;background:#635BFF;color:#fff;border-radius:14px 0 0 14px;padding:12px 12px 12px 14px;min-height:48px;font-size:15px;font-weight:800;box-shadow:-4px 4px 16px rgba(99,91,255,.35);line-height:1.2}
+.mtab small{display:block;font-size:12px;font-weight:600;opacity:.9}
 .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .p-head strong{font-size:1.375em;font-weight:800;color:#2b26a8}
 .p-x{border:0;background:#f1f1f5;color:#444;border-radius:10px;padding:8px 12px;min-height:40px;font-size:0.938em}
@@ -631,7 +634,7 @@ async function detect(id){
     log('자동 지원 사이트가 아님: 화면에 아무것도 띄우지 않음 (위쪽 ✨ AI ON 아이콘으로 켤 수 있음)');
     return;
   }
-  buildPop(); log('콘텐츠 감지: 팝업 표시','ok');
+  buildPop(isPhone()); log(isPhone()?'콘텐츠 감지: 휴대폰 화면이라 오른쪽 AI ON 버튼으로 표시':'콘텐츠 감지: 팝업 표시','ok');
   extractAndAnalyze(id);
 }
 function renderTiers(){
@@ -719,7 +722,8 @@ async function realAnalyze(s,ctx,signal){
 async function demoAnalyze(){await wait(1300); const d=cur.demo; return {hook:d.hook,insight:d.insight,fit:d.fit,check:d.check,keywords:d.keywords,questions:d.qs.map(q=>q[0])}}
 
 /* ---------- 팝업 ---------- */
-function buildPop(){
+function isPhone(){try{return matchMedia('(max-width:600px)').matches}catch(e){return false}}
+function buildPop(mini){
   closePop(true);
   pop=document.createElement('div'); pop.id='pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','AI-ON 도우미');
   pop.innerHTML=`<div class="p-head"><strong>AI-ON</strong><span class="p-tools"><button class="p-fs" type="button" data-fs></button><button class="p-x" type="button" data-x>닫기</button></span></div>
@@ -740,6 +744,7 @@ function buildPop(){
   pop.querySelector('[data-x]').onclick=()=>{closePop();log('팝업 닫기');};
   pop.querySelector('[data-fs]').onclick=()=>{fontLevel=(fontLevel+1)%FONT_LEVELS.length; try{localStorage.setItem('aion-font',String(fontLevel))}catch(e){} applyFont(); log('글자 크기: '+FONT_LEVELS[fontLevel].label)};
   applyFont();
+  if(mini){ pop.classList.add('mini'); const t=document.createElement('button'); t.type='button'; t.className='mtab'; t.setAttribute('aria-label','AI-ON 열기'); t.innerHTML='✨ AI ON'; t.onclick=()=>{pop?.classList.remove('mini'); t.remove(); log('휴대폰 화면: AI ON 버튼으로 팝업 열기')}; stage.append(t); }
   pop.querySelector('[data-f]').addEventListener('submit',e=>{e.preventDefault();askAI(pop.querySelector('[data-in]').value)});
 }
 /* ---------- 글자 크기 (FR-20, 고령층용) ---------- */
@@ -749,7 +754,7 @@ function applyFont(){ if(!pop) return; const l=FONT_LEVELS[fontLevel]; pop.style
   const b=pop.querySelector('[data-fs]'); b.textContent='가+ 글자 '+l.label; b.setAttribute('aria-label','글자 크기 바꾸기 (지금: '+l.label+')') }
 function q(s){return pop&&pop.querySelector(s)}
 function closePop(silent){
-  pop?.remove(); pop=null; stage.querySelector('.reopen')?.remove();
+  pop?.remove(); pop=null; stage.querySelector('.reopen')?.remove(); stage.querySelector('.mtab')?.remove();
   if(!silent && cur) log('팝업을 닫음: 위쪽 ✨ AI ON 아이콘을 누르면 다시 열려요');
 }
 function setStatus(t,isErr){const s=q('[data-st]'); if(!s) return; s.textContent=t; s.className='p-status'+(isErr?' err':''); q('[data-res]').innerHTML=''}
@@ -769,6 +774,7 @@ function showRisk(r){
 }
 function showFC(f){
   const box=q('[data-fc]'); if(!box) return; box.innerHTML='';
+  const mt=stage.querySelector('.mtab'); if(mt) mt.innerHTML='✨ AI ON<small>팩트체크 필요</small>';
   const d=document.createElement('div'); d.className='p-fc';
   const st=document.createElement('strong'); st.textContent='팩트체크가 필요해요';
   const p=document.createElement('div'); p.textContent='강한 표현이 많이 쓰였어요. 틀렸다는 뜻은 아니에요. 믿거나 다른 사람에게 전하기 전에 아래 버튼으로 함께 확인해 봐요.';
