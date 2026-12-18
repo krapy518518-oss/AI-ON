@@ -223,7 +223,7 @@ article.post p{margin:0 0 14px}
       <h3 style="margin-top:14px">2. 그 자리에서 AI와 대화합니다</h3>
       <p class="sw" style="padding:0;font-size:15px">추천 질문을 누르거나 직접 물어보면, AI가 지금 보고 있는 기사·영상 내용과 앞의 대화를 함께 보고 답합니다. 모르는 낱말은 드래그해서 "AI-ON에게 묻기"를 누르면 됩니다. 다른 AI 사이트로 옮겨 가 복사하고 질문을 쓸 필요가 없습니다.</p>
       <h3 style="margin-top:14px">3. 믿기 전에 함께 따져 봅니다</h3>
-      <p class="sw" style="padding:0;font-size:15px">자극적인 표현이 있으면 "팩트체크가 필요해요"를 띄우고 세 가지 버튼을 제공합니다. 근거 살펴보기는 콘텐츠 속 근거와 빠진 근거를 나눠 주고, 근거 팩트체크해보기는 주장마다 확인할 점과 확인할 곳을 알려 주고, 다른 영상·기사와 비교해보기는 자극적인 말을 뺀 검색어로 다른 보도를 찾아 줍니다. AI는 참·거짓을 대신 판정하지 않고, 어르신이 스스로 판단하도록 돕습니다.</p>
+      <p class="sw" style="padding:0;font-size:15px">자극적인 표현이 있으면 "팩트체크가 필요해요"를 띄우고 세 가지 버튼을 제공합니다. 근거 살펴보기는 콘텐츠 속 근거와 빠진 근거를 나눠 주고, 근거 팩트체크해보기는 주장마다 확인할 점과 확인할 곳을 알려 주고, 다른 영상이나 기사와 비교해보기는 자극적인 말을 뺀 검색어로 다른 보도를 찾아 줍니다. AI는 참·거짓을 대신 판정하지 않고, 어르신이 스스로 판단하도록 돕습니다.</p>
       <h3 style="margin-top:14px">4. 카페는 가입 전에 살펴봅니다</h3>
       <p class="sw" style="padding:0;font-size:15px">네이버 카페에서는 어떤 카페인지, 어떤 분께 맞는지, 가입 전에 확인할 점을 알려 주고 광고·사기 의심 신호를 함께 보여 줍니다.</p>
     </div>
@@ -442,7 +442,7 @@ function scanFC(title,body){
   return {score,on:tScore>=2||score>=3,hits:[...groups]}; // 제목에 있으면 켜짐, 본문에만 있으면 3점 이상
 
 }
-const FC_ACTIONS=[['basis','이 주장의 근거 살펴보기'],['check','근거 팩트체크해보기'],['compare','다른 영상·기사와 비교해보기']];
+const FC_ACTIONS=[['basis','이 주장의 근거 살펴보기'],['check','근거 팩트체크해보기'],['compare','다른 영상이나 기사와 비교해보기']];
 
 /* ---------- 드래그 묻기용 쉬운 낱말 풀이 ---------- */
 const GLOSS={
@@ -743,7 +743,7 @@ function buildPop(){
   pop.querySelector('[data-f]').addEventListener('submit',e=>{e.preventDefault();askAI(pop.querySelector('[data-in]').value)});
 }
 /* ---------- 글자 크기 (FR-20, 고령층용) ---------- */
-const FONT_LEVELS=[{label:'보통',size:16,width:380},{label:'크게',size:19,width:440},{label:'아주 크게',size:22,width:500}];
+const FONT_LEVELS=[{label:'보통',size:15,width:370},{label:'크게',size:18,width:430},{label:'아주 크게',size:21,width:490}];
 let fontLevel=0; try{const v=Number(localStorage.getItem('aion-font')); if(v>=0&&v<3) fontLevel=v}catch(e){}
 function applyFont(){ if(!pop) return; const l=FONT_LEVELS[fontLevel]; pop.style.fontSize=l.size+'px'; pop.style.width=l.width+'px';
   const b=pop.querySelector('[data-fs]'); b.textContent='가+ 글자 '+l.label; b.setAttribute('aria-label','글자 크기 바꾸기 (지금: '+l.label+')') }
@@ -963,7 +963,7 @@ const TCS=[
   ['TC-15','"일반 블로그 글"을 연다.','팝업도 버튼도 뜨지 않는다. 위쪽 "✨ AI ON" 아이콘을 누르면 분석이 시작된다.','FR-16','blog'],
   ['TC-17','"영상: 자극적인 제목"을 연다.','"팩트체크가 필요해요" 표시와 찾은 표현이 나오고, 추천 질문 자리에 근거 살펴보기·팩트체크·비교 버튼 3개가 나온다.','FR-17·18','yt3'],
   ['TC-18','"뉴스: 자극적인 제목"에서 "근거 팩트체크해보기"를 누른다.','참·거짓을 단정하지 않고, 본문 근거와 확인할 곳을 알려준다.','FR-18, NFR-08','news4'],
-  ['TC-19','팩트체크 모드에서 "다른 영상·기사와 비교해보기"를 누른다.','비교 방법 안내 뒤에 자극적인 말을 뺀 검색어로 네이버 뉴스·유튜브 검색 링크가 나온다.','FR-18','yt3'],
+  ['TC-19','팩트체크 모드에서 "다른 영상이나 기사와 비교해보기"를 누른다.','비교 방법 안내 뒤에 자극적인 말을 뺀 검색어로 네이버 뉴스·유튜브 검색 링크가 나온다.','FR-18','yt3'],
   ['TC-22','영상 팝업을 닫은 뒤, 아래 "다음 볼 영상"에서 다른 영상을 누른다. 기사에서도 "관련 기사"를 누른다.','이전 분석이 지워지고 새 영상·기사를 바로 다시 분석한다. 닫아 둔 팝업도 다시 뜬다.','FR-19','yt1'],
   ['TC-21','팝업 위쪽 "가+ 글자" 버튼을 세 번 누르고, 새로고침한다.','보통 → 크게 → 아주 크게 → 보통으로 바뀌고, 고른 크기가 다음에도 유지된다.','FR-20','news1'],
   ['TC-20','"영상: 무릎 운동"과 "뉴스: 기준금리 동결"을 연다.','팩트체크 표시 없이 기존 핵심 내용과 추천 질문이 그대로 나온다.','FR-17','yt1'],
